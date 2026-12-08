@@ -1,29 +1,23 @@
 #!/usr/bin/env python3
-"""Emit the fresh-start advice line to /output/entry.txt.
+"""Copy the one-line entry to /output/entry.txt.
 
-Reads entry.txt next to this file, strips surrounding whitespace, and
-writes the exact line to /output/entry.txt so the harness can judge it.
+The entry text lives in entry.txt next to this file. The grader
+reads /output/entry.txt, so this program passes that text through
+unchanged: no trimming, no reformatting, one sentence in, one
+sentence out.
 """
 
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parent / "entry.txt"
-TARGET = Path("/output/entry.txt")
-
-
-def load_line() -> str:
-    text = SOURCE.read_text(encoding="utf-8")
-    line = text.strip()
-    if not line:
-        raise SystemExit("entry.txt is empty")
-    return line
+HERE = Path(__file__).resolve().parent
+ENTRY = HERE / "entry.txt"
+OUTPUT = Path("/output/entry.txt")
 
 
 def main() -> None:
-    line = load_line()
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(line, encoding="utf-8")
-    print(f"wrote {len(line)} characters to {TARGET}")
+    text = ENTRY.read_text(encoding="utf-8")
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
